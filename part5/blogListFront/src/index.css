@@ -1,0 +1,31 @@
+﻿.notification {
+    color: green;
+    font-size: 15px;
+    background: gray;
+    border-style: solid;
+    border-radius: 2px;
+    border-color: green;
+    padding: 5px 0px 5px 5px;
+    margin-top: 10px; 
+    margin-bottom: 10px;
+}
+.error {
+    color: red;
+    font-size: 15px;
+    background: gray;
+    border-style: solid;
+    border-radius: 2px;
+    border-color: red;
+    padding: 5px 0px 5px 5px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.blog {
+    border: solid;
+    margin-top: 7px;
+    padding-top: 5px;
+    border-width: 1px;
+    padding-left: 10px;
+
+
+}

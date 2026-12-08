@@ -18,6 +18,10 @@ mongoose.connect(config.MONGODB_URI, { family: 4 })
 const app = express()
 app.use(express.json())
 app.use(middleware.getTokenFrom)
+if (process.env.NODE_ENV === 'test') {
+  const testRouter = require('./controllers/test.js')
+  app.use('/api/test', testRouter)
+}
 app.use('/api/blogs', middleware.extractUser, blogsRouter)
 app.use('/api/users', userRouter)
 app.use('/api/login', loginUser)

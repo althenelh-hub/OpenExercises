@@ -5,10 +5,10 @@ const User = require('../models/user.js')
 const bcrypt = require('bcrypt')
 const config = require('../utils/config.js')
 
-loginUser.get('/', async (request, response) => {
+loginUser.post('/', async (request, response) => {
   const { username, password } = request.body
   const user = await User.findOne({ username: request.body.username })
-  const passwordCorrect = username === null ? false : await bcrypt.compare(password, user.passwordHash)
+  const passwordCorrect = user === null ? false : await bcrypt.compare(password, user.passwordHash)
   if (!passwordCorrect) {
     return response.status(400).json({ error: 'incorrect password or username'})
   }

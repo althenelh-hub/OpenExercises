@@ -6,7 +6,6 @@ const User = require('../models/user.js')
 const jwt = require('jsonwebtoken')
 
 blogsRouter.get('/', async (request, response) => {
-  const user = await User.findById('6b083e94154cd17822815de8')
   const blogs = await Blog.find({}).populate('userId', { username: 1, name: 1, id: 1})
   response.json(blogs)
 })
@@ -23,8 +22,14 @@ blogsRouter.delete('/:id', async (request, response) => {
 
 blogsRouter.put('/:id', async (request, response) => {
   const changedBlog = await Blog.findById(request.params.id)
-  const likes = request.body.likes
+  const { likes, title, author, url, userId } = request.body
+  changedBlog.title = title
+  changedBlog.author = author
+  changedBlog.url = url
   changedBlog.likes = likes
+  console.log(userId, 'userId')
+  //changedBlog.userId = userId
+  console.log(changedBlog, 'changedBlog')
   const savedBlog = await changedBlog.save()
   response.status(201).json(savedBlog)
 })
@@ -43,9 +48,13 @@ blogsRouter.post('/', async (request, response) => {
     return response.status(400).json({ error: 'url is missing' })
   }
   const user = await User.findById(decodedToken.id)
+  //console.log(user._id, 'user.id is saved')
   const blog = new Blog({ ...body, likes: body.likes ? body.likes : 0, userId: user._id })
+  //console.log(blog, 'blog')
 
   const savedBlog = await blog.save()
+  await savedBlog.populate('userId', { username: 1, name: 1, id: 1 })
+  console.log(savedBlog, 'savedBlog')
   response.status(201).json(savedBlog)
 })
 module.exports = blogsRouter

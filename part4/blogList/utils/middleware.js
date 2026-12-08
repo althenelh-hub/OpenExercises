@@ -22,9 +22,10 @@ const getTokenFrom = (request, response, next) => {
   const authorization = request.get('authorization')
   //console.log(authorization, 'authorization')
   if (authorization && authorization.startsWith('Bearer ')) {
-    console.log('passed')
+    //console.log('passed')
     const check = authorization.replace('Bearer ', '')
     request.token = check
+    //console.log(request.token)
   }
   next()
 }
@@ -32,7 +33,9 @@ const getTokenFrom = (request, response, next) => {
 const extractUser = async (request, response, next) => {
   if (request.token) {
     const decodedToken = jwt.verify(request.token, config.SECRET)
+    console.log(decodedToken.id, 'token')
     const user = await User.findById(decodedToken.id)
+    console.log(user, 'user')
     request.user = user.toJSON()
   }
   next()

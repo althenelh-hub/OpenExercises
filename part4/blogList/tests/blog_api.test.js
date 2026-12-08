@@ -47,7 +47,7 @@ describe('posting blogs', () => {
   })
   test('blogs are posted', async () => {
     const user = helper.users[0]
-    const tokenResponse = await api.get('/api/login')
+    const tokenResponse = await api.post('/api/login')
       .send({ username: user.username, password: user.password })
       .expect(200)
 
@@ -72,7 +72,7 @@ describe('posting blogs', () => {
   })
   test('blog posted without likes', async () => {
     const user = helper.users[0]
-    const tokenResponse = await api.get('/api/login')
+    const tokenResponse = await api.post('/api/login')
       .send({ username: user.username, password: user.password })
       .expect(200)
     const token = tokenResponse.body.token
@@ -94,7 +94,7 @@ describe('posting blogs', () => {
   })
   test('title is missing', async () => {
     const user = helper.users[0]
-    const tokenResponse = await api.get('/api/login')
+    const tokenResponse = await api.post('/api/login')
       .send({ username: user.username, password: user.password })
       .expect(200)
     const token = tokenResponse.body.token
@@ -112,7 +112,7 @@ describe('posting blogs', () => {
   })
   test('url is missing', async () => {
     const user = helper.users[0]
-    const tokenResponse = await api.get('/api/login')
+    const tokenResponse = await api.post('/api/login')
       .send({ username: user.username, password: user.password })
       .expect(200)
     const token = tokenResponse.body.token
